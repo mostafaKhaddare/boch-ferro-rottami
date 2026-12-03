@@ -16,9 +16,9 @@ export const business = {
   tagline: "Recupero e commercio di rottami metallici",
   description:
     "BOCH FERRO ROTTAMI si occupa di recupero e commercio di rottami ferrosi e metalli non ferrosi, con soluzioni per aziende e privati in Piemonte.",
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
-  phone: process.env.NEXT_PUBLIC_PHONE_NUMBER ?? "",
-  email: process.env.NEXT_PUBLIC_EMAIL ?? "",
+  whatsapp: "393931386963",
+  phone: "393931386963",
+  email: "boch.rottami@gmail.com",
   siteUrl,
   legalName: process.env.NEXT_PUBLIC_LEGAL_NAME ?? "",
   address: process.env.NEXT_PUBLIC_BUSINESS_ADDRESS ?? "",

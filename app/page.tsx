@@ -14,7 +14,7 @@ import { services } from "@/lib/services";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "BOCH FERRO ROTTAMI | Recupero e Commercio Rottami Metallici",
+  title: "Ritiro rottami ad Asti e Nizza Monferrato | BOCH FERRO",
   description:
     "BOCH FERRO ROTTAMI: ritiro, recupero, selezione e acquisto di rottami ferrosi e metalli non ferrosi per aziende e privati in Piemonte.",
   path: "/",
@@ -63,7 +63,7 @@ export default function HomePage() {
           <div className="mt-12 flex flex-col items-start justify-between gap-5 border border-white/10 bg-[#111111] p-6 sm:flex-row sm:items-center">
             <p className="text-lg font-black uppercase">Hai bisogno di un servizio di recupero rottami? Contattaci.</p>
             <Link href="/contatti" className="focus-ring inline-flex items-center gap-2 bg-[#ffc400] px-6 py-4 font-black text-black transition hover:bg-white">
-              RICHIEDI UN PREVENTIVO <ArrowRight size={18} />
+              INVIA UNA RICHIESTA <ArrowRight size={18} />
             </Link>
           </div>
           <p className="mt-5 text-sm text-white/60">
@@ -80,7 +80,7 @@ export default function HomePage() {
           {[
             [Truck, "Soluzioni per aziende e privati", "Servizi dedicati alla raccolta e al recupero di materiali metallici."],
             [Recycle, "Valorizzazione dei materiali", "Gestione orientata al recupero di ferro, rame, alluminio, ottone e altri metalli."],
-            [ShieldCheck, "Approccio professionale", "Informazioni chiare e attenzione alle esigenze del settore industriale e privato."]
+            [ShieldCheck, "Informazioni sul servizio", "Contatto per privati, aziende, officine, cantieri e aziende agricole."]
           ].map(([Icon, title, text]) => (
             <div key={title as string} className="flex gap-4 border border-white/10 bg-[#111111] p-5">
               <Icon className="mt-1 shrink-0 text-[#ffc400]" size={25} aria-hidden="true" />

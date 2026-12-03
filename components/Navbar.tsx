@@ -4,13 +4,14 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, Phone, X } from "lucide-react";
-import { business, formatDisplayNumber, getWhatsAppUrl, hasWhatsApp } from "@/lib/constants";
+import { business, formatDisplayNumber, getPhoneUrl, hasPhone, getWhatsAppUrl, hasWhatsApp } from "@/lib/constants";
 
 const links = [
   ["Home", "/"],
   ["Servizi", "/servizi"],
   ["Materiali", "/materiali"],
   ["Per Aziende", "/aziende"],
+  ["Chi siamo", "/chi-siamo"],
   ["Zona di Ritiro", "/zona-di-ritiro"],
   ["FAQ", "/faq"],
   ["Blog", "/blog"],
@@ -30,7 +31,6 @@ export default function Navbar() {
             width={180}
             height={110}
             className="h-14 w-auto object-contain"
-            priority
           />
         </Link>
 
@@ -46,27 +46,25 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {hasWhatsApp() ? (
+        {hasPhone() ? (
           <a
-            href={getWhatsAppUrl("Buongiorno, vorrei informazioni su ritiro e recupero rottami metallici.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Chiama ora ${formatDisplayNumber(business.whatsapp)} su WhatsApp`}
+            href={getPhoneUrl()}
+            aria-label={`Chiama ora ${formatDisplayNumber(business.phone)}`}
             className="focus-ring hidden bg-[#ffc400] px-5 py-2.5 text-black transition hover:bg-white lg:flex lg:items-center lg:gap-3"
           >
             <Phone size={18} aria-hidden="true" />
             <span className="leading-tight">
               <span className="block text-sm font-black uppercase">CHIAMA ORA</span>
-              <span className="block text-xs font-bold">{formatDisplayNumber(business.whatsapp)}</span>
+              <span className="block text-xs font-bold">{formatDisplayNumber(business.phone)}</span>
             </span>
           </a>
         ) : (
-          <Link
-            href="/contatti"
+          <a
+            href="tel:+393931386963"
             className="focus-ring hidden bg-[#ffc400] px-5 py-3 text-sm font-black text-black transition hover:bg-white lg:block"
           >
-            RICHIEDI UN PREVENTIVO
-          </Link>
+            CHIAMA ORA
+          </a>
         )}
 
         <button
@@ -94,13 +92,7 @@ export default function Navbar() {
                 {label}
               </Link>
             ))}
-            <Link
-              href="/contatti"
-              onClick={() => setOpen(false)}
-              className="mt-3 bg-[#ffc400] px-4 py-4 text-center text-sm font-black text-black"
-            >
-              RICHIEDI UN PREVENTIVO
-            </Link>
+            <a href="tel:+393931386963" onClick={() => setOpen(false)} className="mt-3 bg-[#ffc400] px-4 py-4 text-center text-sm font-black text-black">CHIAMA ORA</a>
           </div>
         </nav>
       )}

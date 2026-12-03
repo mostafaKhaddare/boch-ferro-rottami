@@ -63,7 +63,7 @@ export const faqGroups: FaqGroup[] = [
     title: "Zona di servizio e contatti",
     description: "Dove operiamo e come mettervi in contatto.",
     items: [
-      { q: "In quali zone operate?", a: "Operiamo principalmente in Piemonte, con riferimento ad Asti, Nizza Monferrato, Canelli, Acqui Terme, Incisa Scapaccino, Calamandrana e Costigliole d'Asti, oltre ai comuni limitrofi." },
+      { q: "In quali zone operate?", a: "Le località indicate sono Nizza Monferrato, Asti, Canelli, Acqui Terme, Incisa Scapaccino, Calamandrana e Costigliole d'Asti. Puoi indicare un comune vicino per verificare la disponibilità." },
       { q: "Il mio comune non è nell'elenco: posso chiedere un ritiro?", a: "Sì. Indica la località e una descrizione del materiale nella richiesta: verifichiamo la disponibilità in base al tipo di rottame e alla zona." },
       { q: "Come posso contattarvi?", a: "Puoi usare il modulo nella pagina contatti oppure i canali indicati nella stessa pagina: telefono, WhatsApp e indirizzo email. Per una risposta rapida, include tipologia del materiale, comune e quantità indicativa." },
       { q: "Quanto tempo serve per una risposta?", a: "Non pubblichiamo tempi di risposta garantiti. Ti ricontatteremo appena possibile dopo aver ricevuto e verificato le informazioni inviate." },

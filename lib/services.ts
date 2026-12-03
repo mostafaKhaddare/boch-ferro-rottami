@@ -32,7 +32,7 @@ export const services: Service[] = [
     title: "Ritiro rottami metallici per privati",
     eyebrow: "Privati",
     h1: "Ritiro di rottami metallici per privati",
-    metaTitle: "Ritiro Rottami Metallici per Privati | BOCH FERRO ROTTAMI",
+    metaTitle: "Ritiro rottami per privati | BOCH FERRO",
     metaDescription:
       "Hai ferro vecchio, cancelli, scaffali o oggetti metallici da togliere? Richiedi il ritiro di rottami per privati nelle aree servite in Piemonte.",
     shortDescription:
@@ -85,7 +85,7 @@ export const services: Service[] = [
     title: "Ritiro rottami metallici per aziende",
     eyebrow: "Aziende e officine",
     h1: "Ritiro di rottami metallici per aziende, officine e cantieri",
-    metaTitle: "Ritiro Rottami per Aziende e Officine | BOCH FERRO ROTTAMI",
+    metaTitle: "Ritiro rottami per aziende | BOCH FERRO",
     metaDescription:
       "Ritiro di rottami ferrosi e non ferrosi per aziende, officine, carpenterie e cantieri in Piemonte. Descrivici il materiale e richiedi informazioni.",
     shortDescription:
@@ -138,7 +138,7 @@ export const services: Service[] = [
     title: "Ritiro rottami da case, cascine e aziende agricole",
     eyebrow: "Mondo agricolo",
     h1: "Ritiro di rottami da case, cascine e aziende agricole",
-    metaTitle: "Ritiro Rottami da Cascine e Aziende Agricole | BOCH",
+    metaTitle: "Ritiro rottami agricoli | BOCH FERRO",
     metaDescription:
       "Ritiro di rottami metallici da abitazioni, cascine, cortili e aziende agricole nelle aree servite in Piemonte. Richiedi informazioni sul materiale.",
     shortDescription:
@@ -191,7 +191,7 @@ export const services: Service[] = [
     title: "Ritiro rottami da cantieri e ristrutturazioni",
     eyebrow: "Cantieri",
     h1: "Ritiro di rottami metallici da cantieri e ristrutturazioni",
-    metaTitle: "Ritiro Rottami da Cantieri e Ristrutturazioni | BOCH",
+    metaTitle: "Ritiro rottami da cantieri | BOCH FERRO",
     metaDescription:
       "Ritiro di rottami metallici da cantieri: tubi, profili, lamiere e scarti da ristrutturazione. Richiedi informazioni al nostro team.",
     shortDescription:
@@ -244,7 +244,7 @@ export const services: Service[] = [
     title: "Recupero e selezione dei metalli",
     eyebrow: "Recupero",
     h1: "Recupero e selezione dei rottami metallici",
-    metaTitle: "Recupero e Selezione Metalli | BOCH FERRO ROTTAMI",
+    metaTitle: "Recupero e selezione metalli | BOCH FERRO",
     metaDescription:
       "Selezione e separazione dei rottami metallici: ferro, acciaio, rame, ottone, alluminio e cavi. Scopri come BOCH gestisce il recupero dei metalli.",
     shortDescription:
@@ -297,7 +297,7 @@ export const services: Service[] = [
     title: "Acquisto di rottami metallici",
     eyebrow: "Acquisto e commercio",
     h1: "Acquisto di rottami ferrosi e metalli non ferrosi",
-    metaTitle: "Acquisto Rottami Metallici e Ferrosi | BOCH FERRO ROTTAMI",
+    metaTitle: "Acquisto rottami metallici | BOCH FERRO",
     metaDescription:
       "Vuoi vendere rottami metallici? BOCH FERRO ROTTAMI si occupa di acquisto e commercio di ferro, acciaio, rame, ottone, alluminio e cavi.",
     shortDescription:

@@ -119,6 +119,19 @@ export default async function MaterialDetailPage({ params }: PageProps) {
       </section>
 
       <section className="container-boch py-16">
+        <h2 className="yellow-line text-3xl font-black uppercase sm:text-4xl">Informazioni utili sul {material.name.toLowerCase()}</h2>
+        <div className="mt-6 max-w-4xl space-y-5 text-base leading-8 text-white/70">
+          <p>La scheda riguarda il recupero di {material.name.toLowerCase()} e raccoglie esempi di provenienza, destinatari e informazioni che possono accompagnare una richiesta. Le forme e le quantità possono variare: un componente, un profilo o uno scarto di lavorazione non si descrivono tutti allo stesso modo. Parti dall&apos;oggetto che riconosci e spiega se sai che è composto dal materiale indicato oppure se la composizione è solo presunta.</p>
+          <p>Prima di contattare BOCH FERRO ROTTAMI, annota il comune, una quantità approssimativa e lo stato del materiale. Se è già separato da altri metalli, specificalo; se contiene più tipologie o non è possibile distinguerle, descrivi la situazione senza mescolarla con una stima non verificata. Anche la provenienza — abitazione, officina, attività agricola o cantiere — aiuta a inquadrare la richiesta.</p>
+          <p>Non è necessario preparare un inventario tecnico. Può bastare una descrizione semplice e, se disponibile, una foto chiara del materiale. Evita di manipolare o smontare oggetti solo per scoprire che cosa contengono: se hai dubbi, chiedi informazioni indicando quali parti riesci a riconoscere. Le fotografie possono essere inviate tramite il modulo contatti oppure su WhatsApp.</p>
+          <p>La disponibilità e le modalità di ritiro vengono verificate in base al materiale descritto e alla località. Non sono pubblicati prezzi standard né tempi garantiti; per questo una richiesta iniziale serve a condividere i dati utili, non equivale a una conferma automatica. Se desideri informazioni sull&apos;acquisto del rottame, dichiaralo chiaramente nel messaggio così da distinguere la richiesta di acquisto da una domanda generale sul recupero.</p>
+          <p>BOCH FERRO ROTTAMI tratta ferro, acciaio, rame, ottone, alluminio e cavi elettrici e svolge attività di recupero e selezione dei metalli. Le schede collegate descrivono le altre tipologie in modo separato: questa distinzione è utile quando nel materiale disponibile sono presenti componenti diversi. Puoi indicare ogni metallo in una voce distinta oppure segnalare che si tratta di un insieme misto.</p>
+          <p>Il servizio si rivolge a privati, aziende e officine, aziende agricole e cantieri nelle località indicate: Nizza Monferrato, Asti, Canelli, Acqui Terme, Incisa Scapaccino, Calamandrana e Costigliole d&apos;Asti. Se ti trovi in uno di questi comuni, consulta la pagina locale; se la località è diversa ma vicina, scrivine il nome per permettere una verifica della disponibilità.</p>
+          <p>Per proseguire, consulta i servizi di <Link href="/servizi/ritiro-rottami-privati" className="text-[#ffc400] underline">ritiro per privati</Link> e <Link href="/servizi/ritiro-rottami-aziende" className="text-[#ffc400] underline">ritiro per aziende e officine</Link>, oppure invia una richiesta dalla pagina <Link href="/contatti" className="text-[#ffc400] underline">contatti</Link>. Un messaggio completo può includere: comune, materiale, quantità indicativa, condizioni e un recapito a cui rispondere.</p>
+        </div>
+      </section>
+
+      <section className="container-boch py-16">
         <div className="grid gap-10 lg:grid-cols-[1.3fr_.7fr]">
           <div>
             <h2 className="yellow-line text-3xl font-black uppercase sm:text-4xl">Come avviene il recupero</h2>
@@ -150,10 +163,10 @@ export default async function MaterialDetailPage({ params }: PageProps) {
             {detail.faqs.map((faq) => (
               <details key={faq.q} className="group bg-[#111111]">
                 <summary className="focus-ring cursor-pointer list-none px-5 py-5 font-black uppercase marker:hidden">
-                  <span className="flex items-center justify-between gap-6">
+                  <h3 className="flex items-center justify-between gap-6">
                     {faq.q}
                     <span className="text-2xl text-[#ffc400] transition group-open:rotate-45">+</span>
-                  </span>
+                  </h3>
                 </summary>
                 <p className="max-w-4xl px-5 pb-6 text-sm leading-7 text-white/65">{faq.a}</p>
               </details>
