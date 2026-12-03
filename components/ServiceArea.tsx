@@ -1,5 +1,7 @@
 ﻿import { MapPin } from "lucide-react";
 import { business } from "@/lib/constants";
+import Link from "next/link";
+import { serviceAreas } from "@/lib/areas";
 
 export default function ServiceArea() {
   return (
@@ -16,16 +18,12 @@ export default function ServiceArea() {
         </div>
 
         <ul className="grid grid-cols-1 gap-px bg-white/10 sm:grid-cols-2">
-          {business.areas.map((area) => (
-            <li key={area} className="flex items-center gap-3 bg-[#111111] p-5">
-              <MapPin size={19} className="text-[#ffc400]" aria-hidden="true" />
-              <span className="font-black uppercase">{area}</span>
+          {serviceAreas.map((area) => (
+            <li key={area.slug} className="flex items-center gap-3 bg-[#111111] p-5">
+              <MapPin size={19} className="shrink-0 text-[#ffc400]" aria-hidden="true" />
+              <Link href={`/zona-di-ritiro/${area.slug}`} className="focus-ring font-black uppercase hover:text-[#ffc400]">{area.name}</Link>
             </li>
           ))}
-          <li className="flex items-center gap-3 bg-[#111111] p-5 sm:col-span-2">
-            <MapPin size={19} className="text-[#ffc400]" aria-hidden="true" />
-            <span className="font-black uppercase">Comuni limitrofi</span>
-          </li>
         </ul>
       </div>
     </section>
