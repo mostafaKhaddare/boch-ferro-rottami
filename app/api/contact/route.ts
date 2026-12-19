@@ -14,6 +14,7 @@ type Payload = {
   messaggio?: string;
   servizio?: string;
   website?: string;
+  privacyConsent?: string;
 };
 
 const MAX_LENGTHS: Record<keyof Payload, number> = {
@@ -26,7 +27,8 @@ const MAX_LENGTHS: Record<keyof Payload, number> = {
   quantita: 200,
   messaggio: 2000,
   servizio: 120,
-  website: 0
+  website: 0,
+  privacyConsent: 3
 };
 
 function escapeHtml(value: string) {
@@ -44,14 +46,41 @@ function safeHeader(value: string) {
 
 export async function POST(request: Request) {
   let body: Payload;
+  let photo: File | undefined;
   try {
-    body = (await request.json()) as Payload;
+    if (request.headers.get("content-type")?.includes("multipart/form-data")) {
+      const form = await request.formData();
+      body = Object.fromEntries([...form.entries()].filter(([, value]) => typeof value === "string")) as Payload;
+      const candidate = form.get("foto");
+      if (candidate instanceof File && candidate.size > 0) photo = candidate;
+    } else {
+      body = (await request.json()) as Payload;
+    }
   } catch {
     return NextResponse.json({ error: "Richiesta non valida." }, { status: 400 });
   }
 
   if (body.website) {
     return NextResponse.json({ ok: true });
+  }
+
+  if (body.privacyConsent !== "yes") {
+    return NextResponse.json({ error: "Per inviare la richiesta, conferma di aver letto l'informativa privacy." }, { status: 400 });
+  }
+
+  if (photo) {
+    const signatures: Record<string, number[]> = {
+      "image/jpeg": [0xff, 0xd8, 0xff],
+      "image/png": [0x89, 0x50, 0x4e, 0x47],
+      "image/webp": [0x52, 0x49, 0x46, 0x46]
+    };
+    const signature = signatures[photo.type];
+    const bytes = new Uint8Array(await photo.slice(0, 12).arrayBuffer());
+    const matches = signature && signature.every((byte, index) => bytes[index] === byte) &&
+      (photo.type !== "image/webp" || String.fromCharCode(...bytes.slice(8, 12)) === "WEBP");
+    if (photo.size > 5 * 1024 * 1024 || !matches) {
+      return NextResponse.json({ error: "La foto deve essere JPG, PNG o WebP e non superare 5 MB." }, { status: 400 });
+    }
   }
 
   const required = [body.nome, body.telefono, body.comune, body.materiale, body.messaggio];
@@ -109,7 +138,8 @@ export async function POST(request: Request) {
       subject,
       text,
       html,
-      replyTo: body.email?.trim() || undefined
+      replyTo: body.email?.trim() || undefined,
+      ...(photo ? { attachments: [{ filename: photo.name.replace(/[^\w.-]/g, "_"), content: Buffer.from(await photo.arrayBuffer()) }] } : {})
     });
 
     if (error) {

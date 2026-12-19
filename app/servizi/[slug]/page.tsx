@@ -215,14 +215,26 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           {service.faqs.map((faq) => (
             <details key={faq.q} className="group bg-[#111111]">
               <summary className="focus-ring cursor-pointer list-none px-5 py-5 font-black uppercase marker:hidden">
-                <span className="flex items-center justify-between gap-6">
+                <h3 className="flex items-center justify-between gap-6">
                   {faq.q}
                   <span className="text-2xl text-[#ffc400] transition group-open:rotate-45">+</span>
-                </span>
+                </h3>
               </summary>
               <p className="max-w-4xl px-5 pb-6 text-sm leading-7 text-white/65">{faq.a}</p>
             </details>
           ))}
+        </div>
+      </section>
+
+      <section className="container-boch pb-16">
+        <h2 className="text-2xl font-black uppercase">Preparare una richiesta chiara</h2>
+        <div className="mt-5 max-w-4xl space-y-5 text-base leading-8 text-white/70">
+          <p>Per il servizio «{service.title}», la descrizione iniziale aiuta a capire che cosa è presente e quale verifica occorre fare. Parti dall&apos;elenco dei materiali riportati in questa pagina: {service.materials.slice(0, 4).join(", ")}. Se non sai identificare una tipologia, descrivi l&apos;oggetto o il componente senza attribuirgli un metallo con certezza.</p>
+          <p>Indica se il materiale è raccolto insieme o se hai già separato ferro e acciaio da rame, ottone, alluminio e cavi elettrici. Quando ci sono più tipologie, scriverle in righe distinte rende la richiesta più leggibile. Una quantità approssimativa, la provenienza e lo stato del materiale completano il quadro senza dover preparare una stima precisa.</p>
+          <p>Per le richieste di {service.audience.join(", ").toLowerCase()}, aggiungi il comune e una descrizione del luogo in cui si trova il rottame. Se si tratta di un cantiere o di un&apos;attività, puoi segnalare eventuali indicazioni pratiche sull&apos;accesso. Questi elementi servono a verificare disponibilità e modalità caso per caso; non costituiscono una conferma automatica di ritiro.</p>
+          <p>Puoi inviare le informazioni dal modulo contatti, telefonare o scrivere su WhatsApp. Se una fotografia aiuta a illustrare forme o materiali, puoi allegarla al modulo oppure inviarla su WhatsApp. Nel messaggio resta utile specificare ciò che la foto non mostra, come la quantità complessiva o la presenza di metalli diversi. Evita di includere informazioni personali di terzi nelle immagini.</p>
+          <p>BOCH FERRO ROTTAMI tratta i materiali metallici indicati nelle schede dedicate: ferro, acciaio, rame, ottone, alluminio e cavi elettrici. Consulta le pagine collegate per dettagli utili alla descrizione; se l&apos;oggetto contiene parti miste, segnala la circostanza invece di smontarlo senza indicazioni. Non sono pubblicati tempi garantiti o prezzi standard, quindi la risposta dipende dalla verifica della singola richiesta.</p>
+          <p>Il servizio è indicato per le località di Nizza Monferrato, Asti, Canelli, Acqui Terme, Incisa Scapaccino, Calamandrana e Costigliole d&apos;Asti. Apri la relativa pagina di zona per trovare i riferimenti; per altre località vicine, indica il comune così che la disponibilità possa essere verificata.</p>
         </div>
       </section>
 
@@ -259,7 +271,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             href={`/contatti?servizio=${service.slug}`}
             className="focus-ring inline-flex min-h-14 shrink-0 items-center gap-2 bg-black px-7 font-black text-[#ffc400] transition hover:bg-white hover:text-black"
           >
-            RICHIEDI UN PREVENTIVO <ArrowRight size={19} />
+            INVIA UNA RICHIESTA <ArrowRight size={19} />
           </Link>
         </div>
       </section>

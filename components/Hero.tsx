@@ -105,12 +105,6 @@ export default function Hero({ slides }: { slides: readonly Slide[] }) {
             >
               {slides[index].ctaLabel.toUpperCase()} <ArrowRight size={20} />
             </Link>
-            <Link
-              href="/contatti"
-              className="focus-ring inline-flex min-h-14 items-center justify-center gap-2 border border-white/25 bg-black/35 px-7 text-base font-black text-white transition hover:border-[#ffc400] hover:text-[#ffc400]"
-            >
-              RICHIEDI UN PREVENTIVO
-            </Link>
           </div>
         </div>
       </div>

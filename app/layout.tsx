@@ -55,45 +55,29 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const siteUrl = business.siteUrl.replace(/\/$/, "");
   const phoneNumber = getPhoneNumber();
   const telephone = phoneNumber ? `+${phoneNumber}` : undefined;
-  const postalAddress = business.address
-    ? {
-        "@type": "PostalAddress",
-        streetAddress: business.address,
-        ...(business.postalCode ? { postalCode: business.postalCode } : {}),
-        ...(business.city ? { addressLocality: business.city } : {}),
-        ...(business.region ? { addressRegion: business.region } : {}),
-        addressCountry: "IT"
-      }
-    : undefined;
-
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: business.legalName || business.name,
     alternateName: business.legalName ? business.name : undefined,
     url: business.siteUrl,
-    description: business.description,
+    description: "Ritiro, recupero, selezione e acquisto di rottami metallici per privati, aziende, officine, cantieri e aziende agricole.",
     logo: `${siteUrl}/images/boch-logo.png`,
-    ...(business.email ? { email: business.email } : {}),
+    email: business.email,
     ...(telephone ? { telephone } : {}),
-    ...(postalAddress ? { address: postalAddress } : {}),
-    ...(business.vat ? { vatID: business.vat } : {}),
-    ...(business.hours ? { openingHours: business.hours } : {}),
-    areaServed: { "@type": "AdministrativeArea", name: business.areaServedName }
+    areaServed: business.areas.map((name) => ({ "@type": "City", name }))
   };
 
   // RecyclingCenter è un sottotipo di LocalBusiness: solo dati verificati presenti nel progetto.
   const localJsonLd = {
     "@context": "https://schema.org",
-    "@type": "RecyclingCenter",
+    "@type": "LocalBusiness",
     name: business.name,
     url: business.siteUrl,
-    description: business.description,
-    image: `${siteUrl}/images/og/default.webp`,
-    ...(business.email ? { email: business.email } : {}),
+    description: "Ritiro, recupero, selezione e acquisto di rottami metallici per privati, aziende, officine, cantieri e aziende agricole.",
+    logo: `${siteUrl}/images/boch-logo.png`,
+    email: business.email,
     ...(telephone ? { telephone } : {}),
-    ...(postalAddress ? { address: postalAddress } : {}),
-    ...(business.hours ? { openingHours: business.hours } : {}),
     areaServed: business.areas.map((name) => ({ "@type": "City", name }))
   };
 
@@ -122,13 +106,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Salta al contenuto
         </a>
         <Navbar />
-        <main id="contenuto">{children}</main>
+        <main id="contenuto" className="pb-16 md:pb-0">{children}</main>
         <Footer />
         <WhatsAppButton />
         <CallButton />
-        <div className={`fixed bottom-0 left-0 right-0 z-50 grid border-t border-white/10 bg-black/95 p-2 backdrop-blur md:hidden ${hasWhatsApp() ? "grid-cols-2" : "grid-cols-1"}`}>
-          <a href="/contatti" className="focus-ring flex min-h-12 items-center justify-center bg-[#ffc400] px-3 text-center text-xs font-black text-black sm:text-sm">
-            RICHIEDI UN PREVENTIVO
+        <div className="fixed bottom-0 left-0 right-0 z-50 grid grid-cols-2 border-t border-white/10 bg-black/95 p-2 pb-[max(.5rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+          <a href="tel:+393931386963" className="focus-ring flex min-h-12 items-center justify-center bg-[#ffc400] px-3 text-center text-xs font-black text-black sm:text-sm">
+            CHIAMA
           </a>
           {hasWhatsApp() ? (
             <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="focus-ring flex min-h-12 items-center justify-center border border-[#ffc400] bg-black px-4 text-sm font-black text-white">

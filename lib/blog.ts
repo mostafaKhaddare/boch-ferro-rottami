@@ -38,7 +38,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "preparare-rottami-per-il-ritiro",
     title: "Come preparare i rottami metallici prima del ritiro",
-    metaTitle: "Come Preparare i Rottami per il Ritiro | BOCH FERRO ROTTAMI",
+    metaTitle: "Preparare i rottami per il ritiro | BOCH FERRO",
     metaDescription:
       "Consigli pratici per separare, identificare e rendere accessibile il rottame metallico prima di richiedere un ritiro a privati o aziende.",
     excerpt:
@@ -125,7 +125,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "riconoscere-i-metalli-da-recuperare",
     title: "Ferro, rame, ottone e alluminio: come riconoscere i metalli da recuperare",
-    metaTitle: "Riconoscere i Metalli da Recuperare | BOCH FERRO ROTTAMI",
+    metaTitle: "Riconoscere i metalli | BOCH FERRO",
     metaDescription:
       "Guida semplice per distinguere ferro, acciaio, rame, ottone, alluminio e cavi elettrici e indirizzarli correttamente al recupero.",
     excerpt:
@@ -195,7 +195,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "rottami-in-azienda-officine-e-cantieri",
     title: "Rottami in azienda: come gestire scarti da officine e cantieri",
-    metaTitle: "Gestione Rottami in Azienda, Officine e Cantieri | BOCH",
+    metaTitle: "Rottami di aziende e cantieri | BOCH FERRO",
     metaDescription:
       "Come organizzare raccolta e stoccaggio dei rottami metallici in officina, carpinteria e cantiere, e quali informazioni preparare per il ritiro.",
     excerpt:
@@ -266,7 +266,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "recupero-metalli-e-economia-circolare",
     title: "Recupero dei metalli e economia circolare: perché separare i materiali",
-    metaTitle: "Recupero Metalli ed Economia Circolare | BOCH FERRO ROTTAMI",
+    metaTitle: "Recupero e separazione dei metalli | BOCH FERRO",
     metaDescription:
       "Come funziona il recupero dei rottami metallici, perché è importante separare ferro e metalli non ferrosi e quale contributo possono dare privati e aziende.",
     excerpt:
@@ -339,7 +339,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "vendere-rottami-in-piemonte",
     title: "Vendere rottami in Piemonte: informazioni utili prima di contattare un operatore",
-    metaTitle: "Vendere Rottami in Piemonte | Guida | BOCH FERRO ROTTAMI",
+    metaTitle: "Preparare una richiesta di acquisto | BOCH FERRO",
     metaDescription:
       "Cosa preparare prima di vendere rottami ferrosi e metalli non ferrosi in Piemonte: tipologia, quantità, condizioni e zone servite.",
     excerpt:

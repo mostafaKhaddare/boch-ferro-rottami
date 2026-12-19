@@ -39,17 +39,15 @@ export default function ContactForm() {
       quantita: String(data.get("quantita") ?? ""),
       messaggio: String(data.get("messaggio") ?? ""),
       servizio: String(data.get("servizio") ?? ""),
-      website: String(data.get("website") ?? "")
+      website: String(data.get("website") ?? ""),
+      privacyConsent: String(data.get("privacyConsent") ?? "")
     };
 
     setStatus("submitting");
     setMessage("");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
+      const requestData = new FormData(form);
+      const res = await fetch("/api/contact", { method: "POST", body: requestData });
       const json = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(json.error || "Invio non riuscito.");
       setStatus("success");
@@ -67,7 +65,6 @@ export default function ContactForm() {
     }
   }
 
-  const destination = process.env.NEXT_PUBLIC_EMAIL || business.email;
   const serviceTitle = serviceLabels[serviceSlug];
 
   return (
@@ -115,8 +112,16 @@ export default function ContactForm() {
           Messaggio *
           <textarea required name="messaggio" rows={5} maxLength={2000} className="focus-ring mt-2 w-full resize-y border border-white/15 bg-black px-4 py-3 outline-none" />
         </label>
-        <label className="hidden" aria-hidden="true">
-          Non compilare
+        <label className="text-sm font-bold md:col-span-2">
+          Foto del materiale (facoltativa, JPG/PNG/WebP, massimo 5 MB)
+          <input type="file" name="foto" accept="image/jpeg,image/png,image/webp" className="focus-ring mt-2 block w-full text-sm text-white/75 file:mr-4 file:border-0 file:bg-[#ffc400] file:px-4 file:py-2 file:font-black file:text-black" />
+        </label>
+        <label className="flex items-start gap-3 text-sm leading-6 md:col-span-2">
+          <input required type="checkbox" name="privacyConsent" value="yes" className="focus-ring mt-1 h-5 w-5 accent-[#ffc400]" />
+          <span>Acconsento al trattamento dei dati per ricevere risposta alla richiesta. Ho letto l&apos;<a href="/privacy" className="underline hover:text-[#ffc400]">informativa privacy</a>. *</span>
+        </label>
+        <label className="sr-only" aria-hidden="true">
+          Lasciare vuoto questo campo
           <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
         {hasWhatsApp() ? (
@@ -136,7 +141,7 @@ export default function ContactForm() {
 
       {status === "success" ? (
         <div className="mt-6 border border-[#ffc400]/40 bg-[#ffc400]/10 p-5 text-sm leading-6" role="status">
-          <strong>Richiesta inviata.</strong> Ti ricontatteremo appena possibile{destination ? ` (${destination})` : ""}.
+          <strong>Grazie, richiesta inviata.</strong> Abbiamo ricevuto le informazioni. Per aggiungere dettagli, puoi contattarci direttamente.
           {hasWhatsApp() ? (
             <a
               href={getWhatsAppUrl("Buongiorno, vorrei informazioni su recupero rottami metallici.")}

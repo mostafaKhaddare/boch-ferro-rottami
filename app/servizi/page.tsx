@@ -32,7 +32,7 @@ export default function ServiziPage() {
         <div className="mt-12 border border-white/10 bg-[#111111] p-6 sm:flex sm:items-center sm:justify-between">
           <p className="text-lg font-black uppercase">Hai bisogno di un servizio di recupero rottami? Contattaci.</p>
           <Link href="/contatti" className="focus-ring mt-5 inline-flex items-center gap-2 bg-[#ffc400] px-6 py-4 font-black text-black hover:bg-white sm:mt-0">
-            RICHIEDI UN PREVENTIVO <ArrowRight size={18} />
+            INVIA UNA RICHIESTA <ArrowRight size={18} />
           </Link>
         </div>
         <div className="mt-20">

@@ -2,6 +2,7 @@
 import { business } from "@/lib/constants";
 import { blogPosts } from "@/lib/blog";
 import { services } from "@/lib/services";
+import { serviceAreas } from "@/lib/areas";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = business.siteUrl.replace(/\/$/, "");
@@ -26,7 +27,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const
     })),
     { path: "/aziende", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/chi-siamo", priority: 0.6, changeFrequency: "monthly" },
     { path: "/zona-di-ritiro", priority: 0.8, changeFrequency: "monthly" },
+    ...serviceAreas.map((area) => ({ path: `/zona-di-ritiro/${area.slug}`, priority: 0.75, changeFrequency: "monthly" as const })),
     { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
     { path: "/blog", priority: 0.8, changeFrequency: "monthly" },
     ...blogPosts.map((post) => ({
