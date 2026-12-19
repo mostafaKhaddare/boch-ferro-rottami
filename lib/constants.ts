@@ -1,4 +1,4 @@
-import { serviceAreas } from "./areas";
+﻿import { serviceAreas } from "./areas";
 
 const configuredSiteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim();
 /**
@@ -74,7 +74,7 @@ export const heroSlides = [
   {
     image: "/images/hero/boch-hero.webp",
     alt: "Raccolta industriale di rottami ferrosi selezionati",
-    eyebrow: "Rottami metallici",
+    eyebrow: "Rottami ",
     title: "Recupero e Commercio di Rottami Metallici",
     subtitle:
       "Ritiro, selezione e valorizzazione di ferro, acciaio e metalli non ferrosi per aziende e privati in Piemonte.",
