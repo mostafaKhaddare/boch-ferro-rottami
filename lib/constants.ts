@@ -72,7 +72,7 @@ export const business = {
 /** Immagini esistenti nel progetto: la prima è ottimizzata in WebP per il carico iniziale. */
 export const heroSlides = [
   {
-    image: "/images/hero/boch-hero.webp",
+    image: "/images/hero/boch-hero-1.jpeg",
     alt: "Raccolta industriale di rottami ferrosi selezionati",
     eyebrow: "Rottami ",
     title: "Recupero e Commercio di Rottami Metallici",
@@ -82,7 +82,7 @@ export const heroSlides = [
     ctaHref: "/servizi"
   },
   {
-    image: "/images/servizi/ritiro-rottami-metallici.jpg",
+    image: "/images/hero/boch-hero-2.jpeg",
     alt: "Ritiro di rottami metallici presso un'attività",
     eyebrow: "Ritiro e raccolta",
     title: "Ritiriamo i Tuoi Rottami Metallici",
@@ -90,16 +90,6 @@ export const heroSlides = [
       "Ritiri organizzati per privati, aziende, officine, cantieri e attività agricole nelle aree servite.",
     ctaLabel: "Richiedi un ritiro",
     ctaHref: "/servizi/ritiro-rottami-privati"
-  },
-  {
-    image: "/images/servizi/recupero-rottami.jpg",
-    alt: "Selezione di materiali metallici per il recupero",
-    eyebrow: "Recupero e selezione",
-    title: "Ogni Metallo, al Giusto Recupero",
-    subtitle:
-      "Separiamo materiali ferrosi e non ferrosi per indirizzarli correttamente al recupero delle risorse.",
-    ctaLabel: "Scopri come lavoriamo",
-    ctaHref: "/servizi/recupero-selezione-metalli"
   }
 ] as const;
 
