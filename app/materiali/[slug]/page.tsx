@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const material = business.materials.find((item) => item.slug === slug);
   if (!material) return { title: "Materiale non trovato" };
 
-  const title = `Recupero ${material.name} | BOCH FERRO`;
-  const description = `${material.description} Ritiro, recupero e commercio di ${material.name.toLowerCase()} in Piemonte con BOCH FERRO ROTTAMI.`;
+  const title = `Recupero ${material.name.toLowerCase()} ad Asti | BOCH FERRO`;
+  const description = `${material.description} Ritiro, recupero e commercio di ${material.name.toLowerCase()} ad Asti, Nizza Monferrato e dintorni.`;
 
   return pageMeta({
     title,
@@ -57,7 +57,7 @@ export default async function MaterialDetailPage({ params }: PageProps) {
     name: `Recupero ${material.name}`,
     description: detail.intro,
     serviceType: `Ritiro e recupero di ${material.name.toLowerCase()}`,
-    provider: { "@type": "Organization", name: business.name, url: business.siteUrl },
+    provider: { "@id": `${business.siteUrl}/#business` },
     areaServed: business.areas.map((name) => ({ "@type": "City", name })),
     url: `${business.siteUrl.replace(/\/$/, "")}/materiali/${material.slug}`
   };

@@ -30,7 +30,6 @@ export const metadata: Metadata = {
   verification: {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION ?? "DpMjB0T5x_tUthToHe_m7h5C2fNmQtRigagMM8oQYi4"
   },
-  alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
@@ -55,30 +54,34 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const siteUrl = business.siteUrl.replace(/\/$/, "");
   const phoneNumber = getPhoneNumber();
   const telephone = phoneNumber ? `+${phoneNumber}` : undefined;
-  const orgJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: business.legalName || business.name,
-    alternateName: business.legalName ? business.name : undefined,
-    url: business.siteUrl,
-    description: "Ritiro, recupero, selezione e acquisto di rottami metallici per privati, aziende, officine, cantieri e aziende agricole.",
-    logo: `${siteUrl}/images/boch-logo.png`,
-    email: business.email,
-    ...(telephone ? { telephone } : {}),
-    areaServed: business.areas.map((name) => ({ "@type": "City", name }))
-  };
-
-  // RecyclingCenter è un sottotipo di LocalBusiness: solo dati verificati presenti nel progetto.
-  const localJsonLd = {
+  // Un solo soggetto per l'attività: le altre pagine lo richiamano tramite @id.
+  const businessJsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
+    "@id": `${siteUrl}/#business`,
     name: business.name,
-    url: business.siteUrl,
+    ...(business.legalName ? { legalName: business.legalName } : {}),
+    url: siteUrl,
     description: "Ritiro, recupero, selezione e acquisto di rottami metallici per privati, aziende, officine, cantieri e aziende agricole.",
     logo: `${siteUrl}/images/boch-logo.png`,
+    image: `${siteUrl}/images/og/default.webp`,
     email: business.email,
     ...(telephone ? { telephone } : {}),
-    areaServed: business.areas.map((name) => ({ "@type": "City", name }))
+    ...(business.address
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: business.address,
+            addressLocality: business.city || undefined,
+            postalCode: business.postalCode || undefined,
+            addressRegion: business.region || undefined,
+            addressCountry: "IT"
+          }
+        }
+      : {}),
+    ...(business.vat ? { vatID: business.vat } : {}),
+    areaServed: business.areas.map((name) => ({ "@type": "City", name })),
+    knowsAbout: business.materials.map((material) => material.name)
   };
 
   const siteJsonLd = {
@@ -86,7 +89,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     "@type": "WebSite",
     name: business.name,
     url: business.siteUrl,
-    inLanguage: "it-IT"
+    inLanguage: "it-IT",
+    publisher: { "@id": `${siteUrl}/#business` }
   };
 
   return (
@@ -120,8 +124,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </a>
           ) : null}
         </div>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
       </body>
     </html>

@@ -93,7 +93,7 @@ export default function Hero({ slides }: { slides: readonly Slide[] }) {
             {slides[index].eyebrow}
           </p>
           <h1 className="text-4xl font-black uppercase leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
-            {slides[index].title}
+            {slides[0].title}
           </h1>
           <p className="mt-7 max-w-2xl text-base leading-7 text-white/80 sm:text-xl">
             {slides[index].subtitle}

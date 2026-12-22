@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { serviceAreas } from "@/lib/areas";
 import { business } from "@/lib/constants";
 
 export default function Footer() {
@@ -36,7 +37,11 @@ export default function Footer() {
         <div>
           <h2 className="text-sm font-black uppercase text-[#ffc400]">Zone</h2>
           <ul className="mt-5 grid gap-3 text-sm text-white/65">
-            {business.areas.map((area) => <li key={area}>{area}</li>)}
+            {serviceAreas.map((area) => (
+              <li key={area.slug}>
+                <Link href={`/zona-di-ritiro/${area.slug}`} className="hover:text-white">{area.name}</Link>
+              </li>
+            ))}
             <li>Comuni limitrofi</li>
           </ul>
         </div>

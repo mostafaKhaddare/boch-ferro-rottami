@@ -1,12 +1,11 @@
 ﻿import type { MetadataRoute } from "next";
 import { business } from "@/lib/constants";
-import { blogPosts } from "@/lib/blog";
+import { BLOG_UPDATED_AT, blogPosts } from "@/lib/blog";
 import { services } from "@/lib/services";
 import { serviceAreas } from "@/lib/areas";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = business.siteUrl.replace(/\/$/, "");
-  const lastModified = new Date();
 
   const routes: Array<{
     path: string;
@@ -44,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return routes.map((route) => ({
     url: `${baseUrl}${route.path}`,
-    lastModified,
+    ...(route.path.startsWith("/blog/") ? { lastModified: BLOG_UPDATED_AT } : {}),
     changeFrequency: route.changeFrequency,
     priority: route.priority
   }));

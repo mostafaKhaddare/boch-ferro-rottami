@@ -2,7 +2,7 @@ import type { FaqItem } from "@/lib/faqs";
 
 const defaultFaqs: FaqItem[] = [
   { q: "Quali materiali ritirate?", a: "Ferro, acciaio, rame, ottone, alluminio e cavi elettrici, in base al materiale e alle condizioni del ritiro." },
-  { q: "Effettuate ritiri presso aziende?", a: "Sì, il sito è pensato anche per richieste B2B da officine, fabbri, serramentisti, elettricisti e altre attività." },
+  { q: "Effettuate ritiri presso aziende?", a: "Sì, riceviamo richieste da officine, fabbri, serramentisti, elettricisti e altre attività." },
   { q: "Effettuate ritiri presso privati?", a: "È possibile richiedere informazioni per un ritiro presso privati; la disponibilità va verificata." },
   { q: "Operate a Nizza Monferrato e Canelli?", a: "Sono tra le principali zone indicate per il servizio, insieme ad altri comuni dell'area." },
   { q: "Posso inviare una foto del materiale?", a: "Sì. Puoi indicarlo nella richiesta e utilizzare WhatsApp per inviare rapidamente fotografie." },

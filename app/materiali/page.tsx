@@ -6,9 +6,9 @@ import { business } from "@/lib/constants";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
-  title: "Materiali Metallici | BOCH FERRO ROTTAMI",
+  title: "Rottami di ferro, rame e alluminio | BOCH FERRO",
   description:
-    "Ferro, acciaio, rame, ottone, alluminio e cavi: materiali metallici trattati per recupero e valorizzazione.",
+    "Ferro, acciaio, rame, ottone, alluminio e cavi: i materiali metallici che ritiriamo e recuperiamo ad Asti, Nizza Monferrato e dintorni.",
   path: "/materiali",
   imageAlt: "Materiali metallici trattati"
 });

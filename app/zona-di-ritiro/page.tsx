@@ -38,7 +38,7 @@ export default function ZonaPage() {
     "@type": "Service",
     name: "Ritiro e recupero rottami metallici in Piemonte",
     description: business.description,
-    provider: { "@type": "Organization", name: business.name, url: business.siteUrl },
+    provider: { "@id": `${business.siteUrl}/#business` },
     areaServed: business.areas.map((name) => ({ "@type": "City", name })),
     url: `${business.siteUrl.replace(/\/$/, "")}/zona-di-ritiro`
   };

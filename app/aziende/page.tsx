@@ -29,7 +29,7 @@ export default function AziendePage() {
         <div className="container-boch py-20 sm:py-28">
           <Factory className="text-[#ffc400]" size={42} aria-hidden="true" />
           <h1 className="yellow-line mt-5 max-w-4xl text-5xl font-black uppercase leading-tight sm:text-7xl">
-            SEI UN&apos;AZIENDA?
+            Ritiro rottami per aziende e officine
           </h1>
           <p className="mt-8 max-w-2xl text-xl font-bold leading-8 text-white/75">
             Soluzioni per la gestione di rottami metallici provenienti da attività produttive.

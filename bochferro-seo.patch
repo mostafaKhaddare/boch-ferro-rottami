@@ -1,0 +1,331 @@
+diff --git a/app/aziende/page.tsx b/app/aziende/page.tsx
+index 7b259d4..3b03b47 100644
+--- a/app/aziende/page.tsx
++++ b/app/aziende/page.tsx
+@@ -29,7 +29,7 @@ export default function AziendePage() {
+         <div className="container-boch py-20 sm:py-28">
+           <Factory className="text-[#ffc400]" size={42} aria-hidden="true" />
+           <h1 className="yellow-line mt-5 max-w-4xl text-5xl font-black uppercase leading-tight sm:text-7xl">
+-            SEI UN&apos;AZIENDA?
++            Ritiro rottami per aziende e officine
+           </h1>
+           <p className="mt-8 max-w-2xl text-xl font-bold leading-8 text-white/75">
+             Soluzioni per la gestione di rottami metallici provenienti da attività produttive.
+diff --git a/app/chi-siamo/page.tsx b/app/chi-siamo/page.tsx
+index 5f87269..dd2efcb 100644
+--- a/app/chi-siamo/page.tsx
++++ b/app/chi-siamo/page.tsx
+@@ -15,7 +15,6 @@ export default function ChiSiamoPage() {
+         <p>BOCH FERRO ROTTAMI si occupa di ritiro, recupero e selezione di metalli, oltre che di acquisto di rottami. Il servizio è rivolto a privati, aziende e officine, attività agricole e cantieri.</p>
+         <p>I materiali trattati comprendono ferro, acciaio, rame, ottone, alluminio e cavi elettrici. Le richieste vengono considerate sulla base delle informazioni ricevute: tipo di materiale, quantità indicativa e comune in cui si trova.</p>
+         <p>Le località indicate per il servizio sono Nizza Monferrato, Asti, Canelli, Acqui Terme, Incisa Scapaccino, Calamandrana, Costigliole d&apos;Asti e comuni vicini. Per ogni richiesta è possibile verificare la disponibilità in base al materiale e alla località.</p>
+-        <p><strong className="text-white">[TODO: inserire una breve presentazione dell&apos;azienda, la sua storia e le persone che la seguono, dopo verifica dei dati.]</strong></p>
+       </div>
+       <Link href="/contatti" className="focus-ring mt-9 inline-flex bg-[#ffc400] px-7 py-4 font-black text-black">CONTATTA BOCH FERRO ROTTAMI</Link>
+     </section>
+diff --git a/app/layout.tsx b/app/layout.tsx
+index d646bb5..1055901 100644
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -30,7 +30,6 @@ export const metadata: Metadata = {
+   verification: {
+     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION ?? "DpMjB0T5x_tUthToHe_m7h5C2fNmQtRigagMM8oQYi4"
+   },
+-  alternates: { canonical: "/" },
+   robots: { index: true, follow: true },
+   openGraph: {
+     type: "website",
+@@ -55,30 +54,34 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
+   const siteUrl = business.siteUrl.replace(/\/$/, "");
+   const phoneNumber = getPhoneNumber();
+   const telephone = phoneNumber ? `+${phoneNumber}` : undefined;
+-  const orgJsonLd = {
+-    "@context": "https://schema.org",
+-    "@type": "Organization",
+-    name: business.legalName || business.name,
+-    alternateName: business.legalName ? business.name : undefined,
+-    url: business.siteUrl,
+-    description: "Ritiro, recupero, selezione e acquisto di rottami metallici per privati, aziende, officine, cantieri e aziende agricole.",
+-    logo: `${siteUrl}/images/boch-logo.png`,
+-    email: business.email,
+-    ...(telephone ? { telephone } : {}),
+-    areaServed: business.areas.map((name) => ({ "@type": "City", name }))
+-  };
+-
+-  // RecyclingCenter è un sottotipo di LocalBusiness: solo dati verificati presenti nel progetto.
+-  const localJsonLd = {
++  // Un solo soggetto per l'attività: le altre pagine lo richiamano tramite @id.
++  const businessJsonLd = {
+     "@context": "https://schema.org",
+     "@type": "LocalBusiness",
++    "@id": `${siteUrl}/#business`,
+     name: business.name,
+-    url: business.siteUrl,
++    ...(business.legalName ? { legalName: business.legalName } : {}),
++    url: siteUrl,
+     description: "Ritiro, recupero, selezione e acquisto di rottami metallici per privati, aziende, officine, cantieri e aziende agricole.",
+     logo: `${siteUrl}/images/boch-logo.png`,
++    image: `${siteUrl}/images/og/default.webp`,
+     email: business.email,
+     ...(telephone ? { telephone } : {}),
+-    areaServed: business.areas.map((name) => ({ "@type": "City", name }))
++    ...(business.address
++      ? {
++          address: {
++            "@type": "PostalAddress",
++            streetAddress: business.address,
++            addressLocality: business.city || undefined,
++            postalCode: business.postalCode || undefined,
++            addressRegion: business.region || undefined,
++            addressCountry: "IT"
++          }
++        }
++      : {}),
++    ...(business.vat ? { vatID: business.vat } : {}),
++    areaServed: business.areas.map((name) => ({ "@type": "City", name })),
++    knowsAbout: business.materials.map((material) => material.name)
+   };
+ 
+   const siteJsonLd = {
+@@ -86,7 +89,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
+     "@type": "WebSite",
+     name: business.name,
+     url: business.siteUrl,
+-    inLanguage: "it-IT"
++    inLanguage: "it-IT",
++    publisher: { "@id": `${siteUrl}/#business` }
+   };
+ 
+   return (
+@@ -120,8 +124,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
+             </a>
+           ) : null}
+         </div>
+-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localJsonLd) }} />
++        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }} />
+         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
+       </body>
+     </html>
+diff --git a/app/materiali/[slug]/page.tsx b/app/materiali/[slug]/page.tsx
+index 9feff52..ecb157e 100644
+--- a/app/materiali/[slug]/page.tsx
++++ b/app/materiali/[slug]/page.tsx
+@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
+   const material = business.materials.find((item) => item.slug === slug);
+   if (!material) return { title: "Materiale non trovato" };
+ 
+-  const title = `Recupero ${material.name} | BOCH FERRO`;
+-  const description = `${material.description} Ritiro, recupero e commercio di ${material.name.toLowerCase()} in Piemonte con BOCH FERRO ROTTAMI.`;
++  const title = `Recupero ${material.name.toLowerCase()} ad Asti | BOCH FERRO`;
++  const description = `${material.description} Ritiro, recupero e commercio di ${material.name.toLowerCase()} ad Asti, Nizza Monferrato e dintorni.`;
+ 
+   return pageMeta({
+     title,
+@@ -57,7 +57,7 @@ export default async function MaterialDetailPage({ params }: PageProps) {
+     name: `Recupero ${material.name}`,
+     description: detail.intro,
+     serviceType: `Ritiro e recupero di ${material.name.toLowerCase()}`,
+-    provider: { "@type": "Organization", name: business.name, url: business.siteUrl },
++    provider: { "@id": `${business.siteUrl}/#business` },
+     areaServed: business.areas.map((name) => ({ "@type": "City", name })),
+     url: `${business.siteUrl.replace(/\/$/, "")}/materiali/${material.slug}`
+   };
+diff --git a/app/materiali/page.tsx b/app/materiali/page.tsx
+index da997c1..694f3c3 100644
+--- a/app/materiali/page.tsx
++++ b/app/materiali/page.tsx
+@@ -6,9 +6,9 @@ import { business } from "@/lib/constants";
+ import { pageMeta } from "@/lib/seo";
+ 
+ export const metadata: Metadata = pageMeta({
+-  title: "Materiali Metallici | BOCH FERRO ROTTAMI",
++  title: "Rottami di ferro, rame e alluminio | BOCH FERRO",
+   description:
+-    "Ferro, acciaio, rame, ottone, alluminio e cavi: materiali metallici trattati per recupero e valorizzazione.",
++    "Ferro, acciaio, rame, ottone, alluminio e cavi: i materiali metallici che ritiriamo e recuperiamo ad Asti, Nizza Monferrato e dintorni.",
+   path: "/materiali",
+   imageAlt: "Materiali metallici trattati"
+ });
+diff --git a/app/servizi/[slug]/page.tsx b/app/servizi/[slug]/page.tsx
+index d19b4af..3f2e9cd 100644
+--- a/app/servizi/[slug]/page.tsx
++++ b/app/servizi/[slug]/page.tsx
+@@ -53,11 +53,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
+     name: service.h1,
+     description: service.intro.join(" "),
+     serviceType: service.title,
+-    provider: {
+-      "@type": "Organization",
+-      name: business.name,
+-      url: business.siteUrl
+-    },
++    provider: { "@id": `${business.siteUrl}/#business` },
+     areaServed: business.areas.map((name) => ({ "@type": "City", name })),
+     url: `${business.siteUrl.replace(/\/$/, "")}/servizi/${service.slug}`
+   };
+diff --git a/app/sitemap.ts b/app/sitemap.ts
+index a100acd..b204a27 100644
+--- a/app/sitemap.ts
++++ b/app/sitemap.ts
+@@ -1,12 +1,11 @@
+ ﻿import type { MetadataRoute } from "next";
+ import { business } from "@/lib/constants";
+-import { blogPosts } from "@/lib/blog";
++import { BLOG_UPDATED_AT, blogPosts } from "@/lib/blog";
+ import { services } from "@/lib/services";
+ import { serviceAreas } from "@/lib/areas";
+ 
+ export default function sitemap(): MetadataRoute.Sitemap {
+   const baseUrl = business.siteUrl.replace(/\/$/, "");
+-  const lastModified = new Date();
+ 
+   const routes: Array<{
+     path: string;
+@@ -44,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
+ 
+   return routes.map((route) => ({
+     url: `${baseUrl}${route.path}`,
+-    lastModified,
++    ...(route.path.startsWith("/blog/") ? { lastModified: BLOG_UPDATED_AT } : {}),
+     changeFrequency: route.changeFrequency,
+     priority: route.priority
+   }));
+diff --git a/app/zona-di-ritiro/[town]/page.tsx b/app/zona-di-ritiro/[town]/page.tsx
+index 16dfe6c..4902385 100644
+--- a/app/zona-di-ritiro/[town]/page.tsx
++++ b/app/zona-di-ritiro/[town]/page.tsx
+@@ -6,13 +6,15 @@ import { serviceAreas } from "@/lib/areas";
+ import { business, getPhoneUrl, getWhatsAppUrl } from "@/lib/constants";
+ import { pageMeta } from "@/lib/seo";
+ 
++const toTown = (name: string) => `${/^a/i.test(name) ? "ad" : "a"} ${name}`;
++
+ type Props = { params: Promise<{ town: string }> };
+ export function generateStaticParams() { return serviceAreas.map(({ slug }) => ({ town: slug })); }
+ export async function generateMetadata({ params }: Props): Promise<Metadata> {
+   const { town } = await params;
+   const area = serviceAreas.find((item) => item.slug === town);
+   if (!area) return { title: "Località non trovata" };
+-  return pageMeta({ title: `Ritiro ferro e rottami a ${area.name} | BOCH FERRO`, description: `Ritiro di ferro, acciaio, rame, ottone, alluminio e cavi a ${area.name}. Servizio per privati, aziende, officine, cantieri e aziende agricole.`, path: `/zona-di-ritiro/${area.slug}` });
++  return pageMeta({ title: `Ritiro ferro e rottami ${toTown(area.name)} | BOCH FERRO`, description: `Ritiro di ferro, acciaio, rame, ottone, alluminio e cavi ${toTown(area.name)}. Servizio per privati, aziende, officine, cantieri e aziende agricole.`, path: `/zona-di-ritiro/${area.slug}` });
+ }
+ 
+ export default async function TownPage({ params }: Props) {
+@@ -20,34 +22,32 @@ export default async function TownPage({ params }: Props) {
+   const area = serviceAreas.find((item) => item.slug === town);
+   if (!area) notFound();
+   const faqs = [
+-    { q: `Quali rottami posso segnalare per il ritiro a ${area.name}?`, a: "Puoi descrivere ferro, acciaio, rame, ottone, alluminio o cavi elettrici, indicando se il materiale è separato o misto." },
++    { q: `Quali rottami posso segnalare per il ritiro ${toTown(area.name)}?`, a: "Puoi descrivere ferro, acciaio, rame, ottone, alluminio o cavi elettrici, indicando se il materiale è separato o misto." },
+     { q: "A chi è rivolto il servizio?", a: "Il ritiro è rivolto a privati, aziende e officine, aziende agricole e cantieri." },
+     { q: "Come posso chiedere informazioni?", a: "Puoi telefonare, scrivere su WhatsApp o usare il modulo contatti. Indica comune, materiale e quantità indicativa." }
+   ];
+   const paragraphs = [
+-    `BOCH FERRO ROTTAMI raccoglie richieste per il ritiro di ferro e rottami metallici a ${area.name}. Questa pagina riassume i materiali trattati, le persone e le attività a cui si rivolge il servizio e le informazioni utili da preparare prima di contattare l'azienda. La località è tra quelle indicate per il servizio; la disponibilità concreta viene verificata in base alla richiesta e al materiale descritto.`,
++    `BOCH FERRO ROTTAMI raccoglie richieste per il ritiro di ferro e rottami metallici ${toTown(area.name)}. Questa pagina riassume i materiali trattati, le persone e le attività a cui si rivolge il servizio e le informazioni utili da preparare prima di contattare l'azienda. La località è tra quelle indicate per il servizio; la disponibilità concreta viene verificata in base alla richiesta e al materiale descritto.`,
+     `I materiali che puoi segnalare sono ferro, acciaio, rame, ottone, alluminio e cavi elettrici. Nel caso del ferro possono essere presenti oggetti e componenti metallici dismessi; per gli altri metalli è utile indicare la tipologia che riconosci. Non occorre attribuire una composizione certa se non la conosci: racconta ciò che sai e segnala eventuali parti miste. La distinzione preventiva fra materiali diversi aiuta a capire meglio la richiesta.`,
+     `Il ritiro è rivolto a privati e a diverse realtà che producono o accumulano rottami: aziende e officine, attività agricole e cantieri. Una richiesta può riguardare materiale proveniente da un'abitazione, da un luogo di lavoro o da un'area operativa. Per consentire una prima verifica, descrivi in modo semplice dove si trova il metallo e se è già raccolto in un unico punto. Non dare per scontato che tipologie o quantità diverse siano equivalenti: specificarle rende la comunicazione più chiara.`,
+-    `Per iniziare, invia il comune ${area.name}, il tipo di materiale e una quantità indicativa. Puoi aggiungere dettagli sulle condizioni: se gli oggetti sono ancora montati, se il materiale è separato o mescolato e se ci sono informazioni utili sull'accesso al luogo. Non serve una stima precisa del peso; una descrizione comprensibile è un buon punto di partenza. Se non sai distinguere un metallo, puoi dirlo apertamente invece di formulare ipotesi.`,
++    `Per iniziare, invia il nome del comune (${area.name}), il tipo di materiale e una quantità indicativa. Puoi aggiungere dettagli sulle condizioni: se gli oggetti sono ancora montati, se il materiale è separato o mescolato e se ci sono informazioni utili sull'accesso al luogo. Non serve una stima precisa del peso; una descrizione comprensibile è un buon punto di partenza. Se non sai distinguere un metallo, puoi dirlo apertamente invece di formulare ipotesi.`,
+     `Dopo aver ricevuto la richiesta, BOCH FERRO ROTTAMI verifica le informazioni sul materiale e sulla località e comunica le indicazioni disponibili per organizzare il ritiro. Modalità, accesso e gestione vengono concordati in relazione alla situazione descritta. La pagina non promette tempi di risposta o intervento, né formula prezzi: questi aspetti non sono pubblicati come condizioni generali. Se vuoi vendere rottame, specifica anche questo nella richiesta per ricevere informazioni sull'acquisto.`,
+     `Prima di scrivere, puoi raccogliere in pochi punti le informazioni essenziali: comune, materiali presenti, quantità approssimativa e provenienza del rottame. Se ci sono più metalli, elencali separatamente; se il materiale è misto, dichiaralo. Per una richiesta da azienda, officina, cantiere o attività agricola, indica il contesto e ogni nota pratica che ritieni utile. Evita di includere dati personali non necessari nel messaggio.`,
+-    `Per approfondire, consulta la pagina dedicata al ${area.name} e le informazioni sui servizi per il ritiro dei rottami per privati o per aziende. Puoi anche leggere le schede dei materiali per ferro, acciaio, rame, ottone, alluminio e cavi elettrici. Se il materiale che hai non rientra nell'elenco, contatta BOCH FERRO ROTTAMI e descrivilo senza presumere che sia accettato: la richiesta potrà essere verificata caso per caso.`
++    `Per approfondire, consulta la pagina dedicata alla zona di ritiro e le informazioni sui servizi per il ritiro dei rottami per privati o per aziende. Puoi anche leggere le schede dei materiali per ferro, acciaio, rame, ottone, alluminio e cavi elettrici. Se il materiale che hai non rientra nell'elenco, contatta BOCH FERRO ROTTAMI e descrivilo senza presumere che sia accettato: la richiesta potrà essere verificata caso per caso.`
+   ];
+   const faqJsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })) };
+-  const breadcrumbJsonLd = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: business.siteUrl }, { "@type": "ListItem", position: 2, name: "Zona di ritiro", item: `${business.siteUrl}/zona-di-ritiro` }, { "@type": "ListItem", position: 3, name: area.name, item: `${business.siteUrl}/zona-di-ritiro/${area.slug}` }] };
+   return <>
+     <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Zona di ritiro", href: "/zona-di-ritiro" }, { label: area.name }]} />
+     <article className="container-boch py-14 sm:py-20">
+       <p className="text-sm font-black uppercase tracking-[0.2em] text-[#ffc400]">Zona di ritiro</p>
+-      <h1 className="yellow-line mt-3 text-4xl font-black uppercase sm:text-6xl">Ritiro ferro e rottami a {area.name}</h1>
++      <h1 className="yellow-line mt-3 text-4xl font-black uppercase sm:text-6xl">Ritiro ferro e rottami {toTown(area.name)}</h1>
+       <p className="mt-6 max-w-3xl text-lg leading-8 text-white/70">Ritiro, recupero e acquisto di rottami per privati, aziende, officine, cantieri e attività agricole.</p>
+-      <div className="mt-7 flex flex-wrap gap-3"><a className="focus-ring bg-[#ffc400] px-6 py-4 font-black text-black" href={getPhoneUrl()}>CHIAMA</a><a className="focus-ring border border-[#ffc400] px-6 py-4 font-black text-white" href={getWhatsAppUrl(`Buongiorno, vorrei informazioni sul ritiro di rottami a ${area.name}.`)} target="_blank" rel="noopener noreferrer">SCRIVI SU WHATSAPP</a></div>
++      <div className="mt-7 flex flex-wrap gap-3"><a className="focus-ring bg-[#ffc400] px-6 py-4 font-black text-black" href={getPhoneUrl()}>CHIAMA</a><a className="focus-ring border border-[#ffc400] px-6 py-4 font-black text-white" href={getWhatsAppUrl(`Buongiorno, vorrei informazioni sul ritiro di rottami ${toTown(area.name)}.`)} target="_blank" rel="noopener noreferrer">SCRIVI SU WHATSAPP</a></div>
+       <section className="mt-14 max-w-4xl space-y-6 text-base leading-8 text-white/70">{paragraphs.map((text) => <p key={text}>{text}</p>)}</section>
+       <section className="mt-14 grid gap-8 md:grid-cols-2"><div><h2 className="text-2xl font-black uppercase">Servizi e materiali</h2><ul className="mt-4 list-inside list-disc space-y-2 text-white/70"><li><Link className="text-[#ffc400] underline" href="/servizi/ritiro-rottami-privati">Ritiro rottami per privati</Link></li><li><Link className="text-[#ffc400] underline" href="/servizi/ritiro-rottami-aziende">Ritiro per aziende e officine</Link></li>{business.materials.map((material) => <li key={material.slug}><Link className="text-[#ffc400] underline" href={`/materiali/${material.slug}`}>{material.name}</Link></li>)}</ul></div><div><h2 className="text-2xl font-black uppercase">Altre località servite</h2><ul className="mt-4 flex flex-wrap gap-3">{serviceAreas.filter((item) => item.slug !== area.slug).map((item) => <li key={item.slug}><Link className="text-[#ffc400] underline" href={`/zona-di-ritiro/${item.slug}`}>{item.name}</Link></li>)}</ul></div></section>
+       <section className="mt-14"><h2 className="text-2xl font-black uppercase">Domande frequenti</h2><div className="mt-5 space-y-5">{faqs.map((faq) => <div key={faq.q}><h3 className="font-black">{faq.q}</h3><p className="mt-2 leading-7 text-white/70">{faq.a}</p></div>)}</div></section>
+       <Link href="/contatti" className="focus-ring mt-10 inline-flex bg-[#ffc400] px-6 py-4 font-black text-black">INVIA UNA RICHIESTA</Link>
+     </article>
+     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+   </>;
+ }
+diff --git a/app/zona-di-ritiro/page.tsx b/app/zona-di-ritiro/page.tsx
+index 1843328..b3c2915 100644
+--- a/app/zona-di-ritiro/page.tsx
++++ b/app/zona-di-ritiro/page.tsx
+@@ -38,7 +38,7 @@ export default function ZonaPage() {
+     "@type": "Service",
+     name: "Ritiro e recupero rottami metallici in Piemonte",
+     description: business.description,
+-    provider: { "@type": "Organization", name: business.name, url: business.siteUrl },
++    provider: { "@id": `${business.siteUrl}/#business` },
+     areaServed: business.areas.map((name) => ({ "@type": "City", name })),
+     url: `${business.siteUrl.replace(/\/$/, "")}/zona-di-ritiro`
+   };
+diff --git a/components/FAQ.tsx b/components/FAQ.tsx
+index 314f496..c7354dd 100644
+--- a/components/FAQ.tsx
++++ b/components/FAQ.tsx
+@@ -2,7 +2,7 @@ import type { FaqItem } from "@/lib/faqs";
+ 
+ const defaultFaqs: FaqItem[] = [
+   { q: "Quali materiali ritirate?", a: "Ferro, acciaio, rame, ottone, alluminio e cavi elettrici, in base al materiale e alle condizioni del ritiro." },
+-  { q: "Effettuate ritiri presso aziende?", a: "Sì, il sito è pensato anche per richieste B2B da officine, fabbri, serramentisti, elettricisti e altre attività." },
++  { q: "Effettuate ritiri presso aziende?", a: "Sì, riceviamo richieste da officine, fabbri, serramentisti, elettricisti e altre attività." },
+   { q: "Effettuate ritiri presso privati?", a: "È possibile richiedere informazioni per un ritiro presso privati; la disponibilità va verificata." },
+   { q: "Operate a Nizza Monferrato e Canelli?", a: "Sono tra le principali zone indicate per il servizio, insieme ad altri comuni dell'area." },
+   { q: "Posso inviare una foto del materiale?", a: "Sì. Puoi indicarlo nella richiesta e utilizzare WhatsApp per inviare rapidamente fotografie." },
+diff --git a/components/Footer.tsx b/components/Footer.tsx
+index 1e8b768..d824fd0 100644
+--- a/components/Footer.tsx
++++ b/components/Footer.tsx
+@@ -1,5 +1,6 @@
+ import Image from "next/image";
+ import Link from "next/link";
++import { serviceAreas } from "@/lib/areas";
+ import { business } from "@/lib/constants";
+ 
+ export default function Footer() {
+@@ -36,7 +37,11 @@ export default function Footer() {
+         <div>
+           <h2 className="text-sm font-black uppercase text-[#ffc400]">Zone</h2>
+           <ul className="mt-5 grid gap-3 text-sm text-white/65">
+-            {business.areas.map((area) => <li key={area}>{area}</li>)}
++            {serviceAreas.map((area) => (
++              <li key={area.slug}>
++                <Link href={`/zona-di-ritiro/${area.slug}`} className="hover:text-white">{area.name}</Link>
++              </li>
++            ))}
+             <li>Comuni limitrofi</li>
+           </ul>
+         </div>
+diff --git a/components/Hero.tsx b/components/Hero.tsx
+index eff5c83..bccda08 100644
+--- a/components/Hero.tsx
++++ b/components/Hero.tsx
+@@ -93,7 +93,7 @@ export default function Hero({ slides }: { slides: readonly Slide[] }) {
+             {slides[index].eyebrow}
+           </p>
+           <h1 className="text-4xl font-black uppercase leading-[0.98] tracking-tight text-white sm:text-6xl lg:text-7xl">
+-            {slides[index].title}
++            {slides[0].title}
+           </h1>
+           <p className="mt-7 max-w-2xl text-base leading-7 text-white/80 sm:text-xl">
+             {slides[index].subtitle}
+diff --git a/lib/constants.ts b/lib/constants.ts
+index 988688e..74d895d 100644
+--- a/lib/constants.ts
++++ b/lib/constants.ts
+@@ -75,7 +75,7 @@ export const heroSlides = [
+     image: "/images/hero/boch-hero-1.jpeg",
+     alt: "Raccolta industriale di rottami ferrosi selezionati",
+     eyebrow: "Rottami ",
+-    title: "Recupero e Commercio di Rottami Metallici",
++    title: "Ritiro e recupero rottami metallici ad Asti e Nizza Monferrato",
+     subtitle:
+       "Ritiro, selezione e valorizzazione di ferro, acciaio e metalli non ferrosi per aziende e privati in Piemonte.",
+     ctaLabel: "Scopri i nostri servizi",

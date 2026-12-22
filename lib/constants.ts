@@ -75,7 +75,7 @@ export const heroSlides = [
     image: "/images/hero/boch-hero-1.jpeg",
     alt: "Raccolta industriale di rottami ferrosi selezionati",
     eyebrow: "Rottami ",
-    title: "Recupero e Commercio di Rottami Metallici",
+    title: "Ritiro e recupero rottami metallici ad Asti e Nizza Monferrato",
     subtitle:
       "Ritiro, selezione e valorizzazione di ferro, acciaio e metalli non ferrosi per aziende e privati in Piemonte.",
     ctaLabel: "Scopri i nostri servizi",
