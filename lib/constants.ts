@@ -82,7 +82,7 @@ export const heroSlides = [
     ctaHref: "/servizi"
   },
   {
-    image: "/images/hero/boch-hero-2.jpeg",
+    image: "/images/hero/boch-hero-3.jpeg",
     alt: "Ritiro di rottami metallici presso un'attività",
     eyebrow: "Ritiro e raccolta",
     title: "Ritiriamo i Tuoi Rottami Metallici",
